@@ -1,0 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import { Upload } from "lucide-react";
+import { createClient } from "@/lib/supabase/browser";
+
+const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "video/mp4", "application/pdf"]);
+const maxBytes = 100 * 1024 * 1024;
+export function DeliverableUpload({ agreementId, userId }: { agreementId: string; userId: string }) { const [status, setStatus] = useState<string | null>(null); async function upload(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); const form = new FormData(event.currentTarget); const file = form.get("file"); if (!(file instanceof File) || file.size === 0) return setStatus("Choose a file first."); if (!allowedTypes.has(file.type)) return setStatus("Use JPG, PNG, WEBP, MP4, or PDF files."); if (file.size > maxBytes) return setStatus("Files must be 100 MB or smaller."); setStatus("Uploading…"); const path = `${agreementId}/${userId}/${crypto.randomUUID()}-${file.name}`; const { error } = await createClient().storage.from("campaign-deliverables").upload(path, file, { contentType: file.type, upsert: false }); setStatus(error ? error.message : "Uploaded. Submit it from the deliverable form to start review."); } return <form onSubmit={upload} className="rounded-2xl border border-dashed bg-white p-6"><div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-violet-soft text-violet-deep"><Upload className="size-4" /></span><div><p className="text-sm font-medium">Upload a draft</p><p className="text-xs text-muted">Max 100 MB · JPG, PNG, WEBP, MP4, PDF</p></div></div><input name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,application/pdf" className="mt-5 block w-full text-sm" /><button className="mt-4 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-white">Upload securely</button>{status && <p className="mt-3 text-sm text-muted">{status}</p>}</form>; }

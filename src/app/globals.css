@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 228 33% 97%;
+  --surface: 0 0% 100%;
+  --ink: 228 35% 14%;
+  --muted: 226 14% 47%;
+  --line: 226 22% 90%;
+  --violet: 257 78% 61%;
+  --violet-soft: 255 100% 97%;
+  --violet-deep: 258 62% 43%;
+}
+
+* { @apply border-line; }
+html { @apply bg-canvas; }
+body { @apply bg-canvas text-ink antialiased; }
+
+::selection { background: hsl(var(--violet) / 0.16); }
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
