@@ -1,77 +1,238 @@
 import Link from "next/link";
-import { ArrowRight, Check, Layers3, Sparkles } from "lucide-react";
+import { ArrowRight, Check, LockKeyhole, Sparkles } from "lucide-react";
+import {
+  benefitItems,
+  ProductPreview,
+  PublicFooter,
+  PublicNav,
+  PublicShell,
+  SectionHeading,
+  workflowItems,
+} from "@/components/public-site";
+
+const faqs = [
+  [
+    "Who is CollabOS for?",
+    "CollabOS is designed for brands, agencies, creators, and platform teams managing creator partnerships.",
+  ],
+  [
+    "Does CollabOS process payments?",
+    "The current MVP does not process payments. Compensation and agreement terms can be recorded, while payment records remain explicitly separate.",
+  ],
+  [
+    "Can AI publish a campaign automatically?",
+    "No. AI-generated campaign content is a draft that must be reviewed and approved by the brand before publishing.",
+  ],
+  [
+    "Are performance metrics guaranteed?",
+    "No. Metrics are shown only when supplied by supported integrations or verified reporting, with their source identified.",
+  ],
+];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-canvas">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-          <span className="grid size-8 place-items-center rounded-[10px] bg-ink text-white">
-            <Layers3 className="size-4" />
-          </span>
-          CollabOS
-        </Link>
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/dashboard" className="hidden text-muted transition-colors hover:text-ink sm:block">
-            View workspace
-          </Link>
-          <button className="rounded-full bg-ink px-4 py-2.5 font-medium text-white transition-colors hover:bg-violet-deep">
-            Request access
-          </button>
-        </div>
-      </nav>
-
-      <section className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 pb-20 pt-16 lg:grid-cols-[1.02fr_.98fr] lg:px-10 lg:pb-32 lg:pt-24">
-        <div className="relative z-10 max-w-2xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border bg-white/75 px-3.5 py-2 text-xs font-medium text-violet-deep shadow-sm">
-            <Sparkles className="size-3.5" />
-            The collaboration operating system
+    <PublicShell>
+      <PublicNav />
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-14 lg:grid-cols-[.92fr_1.08fr] lg:px-10 lg:pb-28 lg:pt-20">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-2 text-xs font-medium text-violet-deep shadow-xs">
+            <Sparkles aria-hidden="true" className="size-3.5" />
+            The operating layer for creator partnerships
           </div>
-          <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-ink sm:text-6xl lg:text-[76px]">
-            Partnerships that move at the speed of culture.
+          <h1 className="mt-7 max-w-xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-ink sm:text-6xl lg:text-[72px]">
+            Make every collaboration easier to move forward.
           </h1>
           <p className="mt-7 max-w-lg text-lg leading-8 text-muted">
-            One calm workspace for finding the right creators, shaping the deal, and getting every
-            deliverable over the line.
+            CollabOS brings discovery, briefs, negotiation, delivery, and review into one calm
+            workspace for brands and creators.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-full bg-violet px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet/20 transition hover:bg-violet-deep">
-              Explore the workspace <ArrowRight className="size-4" />
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 rounded-md bg-violet px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-deep"
+            >
+              Create your workspace <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-            <span className="text-sm text-muted">Built for brands, agencies, and creators</span>
+            <Link
+              href="/how-it-works"
+              className="inline-flex items-center rounded-md border bg-white px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-canvas"
+            >
+              See how it works
+            </Link>
           </div>
-          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted">
-            {["Clearer briefs", "Faster approvals", "One source of truth"].map((item) => (
-              <span key={item} className="flex items-center gap-2"><Check className="size-4 text-violet" />{item}</span>
+          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+            {["Clear briefs", "Human-reviewed AI", "Explainable trust signals"].map((item) => (
+              <span key={item} className="flex items-center gap-2">
+                <Check aria-hidden="true" className="size-4 text-violet" /> {item}
+              </span>
             ))}
           </div>
         </div>
+        <ProductPreview />
+      </section>
 
-        <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
-          <div className="absolute -inset-8 rounded-[40px] bg-violet/10 blur-3xl" />
-          <div className="relative rounded-[28px] border bg-white p-4 shadow-panel sm:p-5">
-            <div className="flex items-center justify-between border-b pb-4">
-              <div><p className="text-xs font-medium text-muted">Campaign pulse</p><p className="mt-1 text-lg font-semibold">Summer skin, made social</p></div>
-              <span className="rounded-full bg-[#EAF8EF] px-2.5 py-1 text-xs font-medium text-[#328050]">On track</span>
-            </div>
-            <div className="grid grid-cols-3 gap-3 py-5">
-              {[['24', 'Creators'], ['18', 'Deliverables'], ['92%', 'On time']].map(([value, label]) => (
-                <div key={label} className="rounded-2xl bg-canvas p-3.5"><p className="text-2xl font-semibold tracking-tight">{value}</p><p className="mt-1 text-xs text-muted">{label}</p></div>
-              ))}
-            </div>
-            <div className="rounded-2xl border bg-[#FCFCFE] p-4">
-              <div className="mb-4 flex items-center justify-between"><p className="text-sm font-semibold">Creator shortlist</p><span className="text-xs text-muted">Updated just now</span></div>
-              {['Maya Chen', 'Noah Williams', 'Aisha Rahman'].map((name, index) => (
-                <div key={name} className="flex items-center gap-3 border-t py-3 first:border-0 first:pt-0 last:pb-0">
-                  <div className={`grid size-9 place-items-center rounded-full text-xs font-semibold ${index === 0 ? 'bg-[#E5E0FF] text-violet-deep' : index === 1 ? 'bg-[#DDEDF1] text-[#2C6673]' : 'bg-[#F2E4D7] text-[#95603E]'}`}>{name.split(' ').map((part) => part[0]).join('')}</div>
-                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{name}</p><p className="text-xs text-muted">Lifestyle · 4.8% engagement</p></div>
-                  <span className="text-xs font-semibold text-violet-deep">{98 - index * 4}% match</span>
+      <section className="border-y bg-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-10 sm:grid-cols-3 lg:px-10">
+          <Signal label="One shared brief" body="The context stays attached to the work." />
+          <Signal
+            label="Clearer decisions"
+            body="Every offer, revision, and approval has a home."
+          />
+          <Signal
+            label="Honest reporting"
+            body="Verified and supplied information stays distinct."
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+        <SectionHeading
+          eyebrow="One system, two perspectives"
+          title="The same partnership viewed from the right side of the table."
+          description="Brands get a reliable campaign operating view. Creators get a professional place to present their work, respond to opportunities, and deliver with clarity."
+        />
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          {benefitItems.map(({ icon: Icon, title, body, href }) => (
+            <Link
+              key={title}
+              href={href}
+              className="group rounded-xl border bg-white p-7 shadow-sm transition-[border-color,box-shadow,transform] duration-normal hover:-translate-y-0.5 hover:border-violet/40 hover:shadow-md"
+            >
+              <span className="grid size-11 place-items-center rounded-md bg-violet-soft text-violet-deep">
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
+              <h3 className="mt-8 text-xl font-semibold tracking-[-0.02em]">{title}</h3>
+              <p className="mt-3 max-w-md leading-7 text-muted">{body}</p>
+              <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-violet-deep">
+                Explore the workspace{" "}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-ink text-white">
+        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <SectionHeading
+            tone="light"
+            eyebrow="How it works"
+            title="A collaboration should feel like a connected process, not a trail of tabs."
+            description="CollabOS gives each stage a clear next step while keeping the relationship visible."
+          />
+          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-4">
+            {workflowItems.map(({ icon: Icon, title, body }, index) => (
+              <div key={title} className="bg-ink p-6">
+                <div className="flex items-center justify-between">
+                  <Icon aria-hidden="true" className="size-5 text-violet-300" />
+                  <span className="text-xs text-white/40">0{index + 1}</span>
                 </div>
-              ))}
-            </div>
+                <h3 className="mt-12 font-semibold">{title}</h3>
+                <p className="mt-3 text-sm leading-6 text-white/60">{body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-    </main>
+
+      <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-10">
+        <SectionHeading
+          eyebrow="Built for confidence"
+          title="Useful context without invented certainty."
+          description="Trust indicators, analytics, and AI recommendations make their source visible so people can make the final call."
+        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TrustCard
+            title="Source-aware metrics"
+            body="Creator-provided, platform-verified, and third-party-verified information are shown differently."
+            icon={LockKeyhole}
+          />
+          <TrustCard
+            title="Human-reviewed AI"
+            body="Generated briefs and recommendations support decisions; they do not silently make them."
+            icon={Sparkles}
+          />
+          <TrustCard
+            title="Private collaboration"
+            body="Messages, offers, agreements, and files stay scoped to authorized participants."
+            icon={Check}
+          />
+          <TrustCard
+            title="Documented moderation"
+            body="Reports and administrative decisions require reasons and leave an audit trail."
+            icon={LockKeyhole}
+          />
+        </div>
+      </section>
+
+      <section className="border-y bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+          <SectionHeading eyebrow="Frequently asked" title="A clearer starting point." />
+          <div className="mt-10 divide-y border-y">
+            {faqs.map(([question, answer]) => (
+              <details key={question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <span className="text-xl font-normal text-muted transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-2xl pt-3 text-sm leading-6 text-muted">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+        <div className="rounded-xl bg-violet-soft px-6 py-12 sm:px-12 sm:py-16">
+          <SectionHeading
+            align="center"
+            eyebrow="Start with clarity"
+            title="Give your next partnership a better place to live."
+            description="Create an account for the side of the collaboration you represent."
+          />
+          <div className="mt-8 flex justify-center">
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-violet-deep"
+            >
+              Create an account <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <PublicFooter />
+    </PublicShell>
+  );
+}
+
+function Signal({ label, body }: { label: string; body: string }) {
+  return (
+    <div>
+      <p className="font-semibold text-ink">{label}</p>
+      <p className="mt-1 text-sm leading-6 text-muted">{body}</p>
+    </div>
+  );
+}
+
+function TrustCard({
+  title,
+  body,
+  icon: Icon,
+}: {
+  title: string;
+  body: string;
+  icon: typeof Check;
+}) {
+  return (
+    <div className="rounded-lg border bg-white p-6 shadow-sm">
+      <Icon aria-hidden="true" className="size-5 text-violet-deep" />
+      <h3 className="mt-6 font-semibold">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
+    </div>
   );
 }

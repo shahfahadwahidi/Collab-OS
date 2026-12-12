@@ -6,7 +6,7 @@ Generated: 2026-12-10
 
 - Supabase migrations are present in chronological order through trust, reporting, administration, and collaboration workspace foundations.
 - Server-side Supabase clients and RLS boundaries are defined.
-- Gemini calls are server-only with schema validation, timeout, bounded retry, and cache handling.
+- OpenAI Responses calls are server-only with schema validation, timeout, bounded retry, and cache handling.
 - AI campaign drafts require explicit review before publishing.
 - GitHub Actions workflows are defined for CI and opt-in Playwright E2E runs.
 - Vercel configuration, environment documentation, Auth redirect guidance, and rollback procedure are documented.

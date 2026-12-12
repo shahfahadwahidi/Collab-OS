@@ -6,4 +6,6 @@ out/
 !.env.example
 *.log
 coverage/
+test-results/
+*.tsbuildinfo
 .DS_Store

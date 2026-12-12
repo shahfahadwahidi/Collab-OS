@@ -1,5 +1,26 @@
 import type { ReactNode } from "react";
 
-export function PageHeader({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
-  return <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div>{eyebrow && <p className="text-sm text-muted">{eyebrow}</p>}<h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">{title}</h1>{description && <p className="mt-2 max-w-2xl text-muted">{description}</p>}</div>{action}</div>;
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  action,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div>
+        {eyebrow && <p className="text-sm font-medium text-violet-deep">{eyebrow}</p>}
+        <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink">{title}</h1>
+        {description && (
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{description}</p>
+        )}
+      </div>
+      {action}
+    </header>
+  );
 }

@@ -1,3 +1,67 @@
 import Link from "next/link";
-const plans = [{ name: "Starter", price: "$0", detail: "For teams exploring a better workflow.", features: ["1 active campaign", "Creator discovery", "Basic approvals"] }, { name: "Studio", price: "$149", detail: "For brands building a repeatable engine.", features: ["Unlimited campaigns", "Advanced collaboration", "Campaign reporting"] }, { name: "Scale", price: "Let’s talk", detail: "For agencies and complex programs.", features: ["Multi-brand workspaces", "Admin controls", "Custom support"] }];
-export default function PricingPage() { return <main className="min-h-screen bg-canvas"><nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10"><Link href="/" className="font-semibold tracking-tight">CollabOS</Link><Link href="/login" className="text-sm font-medium text-muted">Sign in</Link></nav><section className="mx-auto max-w-7xl px-6 py-16 text-center lg:px-10"><p className="text-sm font-medium text-violet-deep">Pricing</p><h1 className="mt-4 text-5xl font-semibold tracking-[-0.055em] sm:text-6xl">Make room for good work.</h1><p className="mx-auto mt-5 max-w-xl text-lg text-muted">Simple plans for the way your partnership program grows. No payment flow is connected in this demo.</p><div className="mt-14 grid gap-4 text-left lg:grid-cols-3">{plans.map((plan, index) => <div key={plan.name} className={`rounded-2xl border bg-white p-7 ${index === 1 ? "border-violet ring-2 ring-violet/10" : ""}`}><p className="font-semibold">{plan.name}</p><p className="mt-6 text-4xl font-semibold tracking-[-0.05em]">{plan.price}</p><p className="mt-3 min-h-12 text-sm leading-6 text-muted">{plan.detail}</p><button className="mt-7 w-full rounded-xl border py-3 text-sm font-medium hover:bg-canvas">Choose {plan.name}</button><div className="mt-8 space-y-3 border-t pt-6">{plan.features.map((feature) => <p key={feature} className="text-sm text-muted">✓ {feature}</p>)}</div></div>)}</div></section></main>; }
+import { Check } from "lucide-react";
+import { PublicFooter, PublicNav, PublicShell, SectionHeading } from "@/components/public-site";
+
+const plans = [
+  {
+    name: "Starter",
+    price: "Free",
+    detail: "For teams exploring a clearer workflow.",
+    features: ["One active campaign", "Creator discovery", "Basic approvals"],
+  },
+  {
+    name: "Studio",
+    price: "Planned",
+    detail: "For brands building a repeatable partnership engine.",
+    features: ["More campaigns", "Advanced collaboration", "Campaign reporting"],
+  },
+  {
+    name: "Scale",
+    price: "Talk to us",
+    detail: "For agencies and complex programs.",
+    features: ["Multi-brand workspaces", "Admin controls", "Custom support"],
+  },
+];
+
+export default function PricingPage() {
+  return (
+    <PublicShell>
+      <PublicNav />
+      <section className="mx-auto max-w-7xl px-6 pb-24 pt-16 lg:px-10 lg:pt-24">
+        <SectionHeading
+          align="center"
+          eyebrow="Pricing"
+          title="Start with the workflow you need today."
+          description="CollabOS pricing is being shaped alongside the MVP. No payment flow is connected here, and no plan purchase is implied."
+        />
+        <div className="mx-auto mt-14 grid max-w-5xl gap-5 text-left lg:grid-cols-3">
+          {plans.map((plan, index) => (
+            <article
+              key={plan.name}
+              className={`rounded-lg border bg-white p-7 shadow-sm ${index === 1 ? "border-violet ring-2 ring-violet/10" : ""}`}
+            >
+              <p className="font-semibold">{plan.name}</p>
+              <p className="mt-6 text-3xl font-semibold tracking-[-0.04em]">{plan.price}</p>
+              <p className="mt-3 min-h-12 text-sm leading-6 text-muted">{plan.detail}</p>
+              <Link
+                href="/register"
+                className="mt-7 block rounded-md border py-3 text-center text-sm font-semibold text-ink transition-colors hover:bg-canvas"
+              >
+                Create an account
+              </Link>
+              <div className="mt-8 space-y-3 border-t pt-6">
+                {plan.features.map((feature) => (
+                  <p key={feature} className="flex gap-2 text-sm text-muted">
+                    <Check aria-hidden="true" className="size-4 shrink-0 text-success" />
+                    {feature}
+                  </p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <PublicFooter />
+    </PublicShell>
+  );
+}

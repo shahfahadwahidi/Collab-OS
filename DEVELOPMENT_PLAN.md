@@ -13,44 +13,44 @@
 - Next.js App Router and strict TypeScript setup.
 - Tailwind tokens and reusable button primitive.
 - Responsive landing page and workspace shell.
-- Supabase browser/server boundaries and middleware session refresh hook.
+- Supabase browser/server boundaries, middleware session refresh, protected routes, and role-aware redirects.
 - Environment placeholder file, README, and project conventions.
 - ESLint, Prettier, typecheck, and production build scripts.
 
-## Phase 1 — identity and tenancy
+## Phase 1 — identity and tenancy (partially complete)
 
-- Add migrations for `organizations`, `organization_members`, `profiles`, and role enums.
+- Profiles, brands, creator profiles, role enums, auth actions, onboarding, logout, password reset, and session cookies are implemented. Organizations and memberships remain future work.
 - Add RLS policies for organization membership and profile ownership.
 - Implement sign-up, sign-in, sign-out, password reset, and session refresh.
 - Add role-aware onboarding for brand, agency, creator, and admin.
 - Acceptance: a user can only read or mutate records belonging to an organization they belong to; changing client metadata cannot change role access.
 
-## Phase 2 — profiles and discovery
+## Phase 2 — profiles and discovery (partially complete)
 
-- Creator profile, portfolio, audience snapshot, rate-card, and availability models.
+- Creator profile, social, portfolio, public visibility, brand records, storage buckets, and discovery queries are implemented. A complete profile editor and verified integrations remain future work.
 - Brand and agency profile models with verification/moderation status.
 - Storage buckets and policies for portfolio media.
 - Search/filter service with server-side pagination and privacy controls.
 - Acceptance: creators control public profile visibility; private media is inaccessible without an authorized signed URL.
 
-## Phase 3 — campaigns and matching
+## Phase 3 — campaigns and matching (partially complete)
 
-- Campaign briefs, requirements, budgets, deliverable definitions, and lifecycle states.
+- Campaign briefs, budgets, lifecycle states, eligibility, publishing validation, applications, invitations, and deterministic/AI matching modules are implemented. Complete brand application-management UI remains.
 - Applications and invitations with idempotent state transitions.
-- Server-only Gemini recommendation endpoint with Zod input/output schemas, confidence/explanation fields, and audit events.
+- Server-only OpenAI recommendation endpoint with Zod input/output schemas, confidence/explanation fields, and audit events.
 - Acceptance: no recommendation is presented as an action taken; every invite/application transition is persisted and authorized.
 
-## Phase 4 — offers and collaboration
+## Phase 4 — offers and collaboration (backend foundation complete; UI incomplete)
 
 - Offer/version model for negotiation history, counter-offers, acceptance, and expiry.
-- Campaign workspace with activity feed, messages, files, and deadlines.
+- Collaboration offers, counteroffer authorization, agreements, messages, deliverables, revisions, notifications, and storage policies exist in migrations/RPCs. The mounted workspace UI is incomplete.
 - Deliverable submission, review comments, revision requests, and approval.
 - Acceptance: immutable offer history; only authorized participants can see workspace content.
 
-## Phase 5 — analytics and moderation
+## Phase 5 — analytics and moderation (backend foundation complete; UI incomplete)
 
 - Campaign performance events and report aggregates.
-- Admin moderation queue for profiles, media, reports, and disputes.
+- Trust indicators, reports, disputes, suspensions, admin audit logs, and admin RPC authorization exist. Complete moderation controls and verified analytics UI remain.
 - Audit log for privileged actions and exportable reports.
 - Acceptance: admin actions are scoped, logged, reversible where possible, and protected by explicit admin policies.
 

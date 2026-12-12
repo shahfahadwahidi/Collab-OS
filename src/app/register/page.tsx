@@ -1,3 +1,93 @@
-import Link from "next/link";
-import { DemoSubmit } from "@/components/demo-action";
-export default function RegisterPage() { return <main className="min-h-screen bg-canvas"><nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10"><Link href="/" className="font-semibold">CollabOS</Link><span className="text-sm text-muted">Already have an account? <Link href="/login" className="font-medium text-violet-deep">Sign in</Link></span></nav><section className="mx-auto max-w-xl px-6 py-16"><p className="text-sm font-medium text-violet-deep">Create your workspace</p><h1 className="mt-3 text-4xl font-semibold tracking-[-0.05em]">Start with the right side of the table.</h1><div className="mt-8 rounded-2xl border bg-white p-6 shadow-panel"><div className="grid gap-3 sm:grid-cols-2">{["I’m a brand or agency", "I’m a creator"].map((role, index) => <button key={role} className={`rounded-xl border p-4 text-left text-sm ${index === 0 ? "border-violet bg-violet-soft" : "hover:bg-canvas"}`}><span className="font-medium">{role}</span><span className="mt-1 block text-xs text-muted">{index === 0 ? "Build and manage campaigns" : "Find partnerships that fit"}</span></button>)}</div><label className="mt-6 block text-sm">Work email<input type="email" placeholder="you@company.com" className="mt-2 w-full rounded-xl border px-4 py-3 outline-none focus:border-violet" /></label><label className="mt-4 block text-sm">Your name<input type="text" placeholder="Alex Morgan" className="mt-2 w-full rounded-xl border px-4 py-3 outline-none focus:border-violet" /></label><DemoSubmit className="mt-6 w-full" successLabel="Demo account ready">Create demo workspace</DemoSubmit><p className="mt-4 text-center text-xs text-muted">By continuing, you agree to the CollabOS terms and privacy policy.</p></div></section></main>; }
+import { signUpFormAction } from "@/app/auth/actions";
+import { AuthLink, AuthShell } from "@/components/auth-shell";
+import { AuthSubmit } from "@/components/auth-form";
+import { Input } from "@/components/ui/input";
+
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ error?: string }>;
+}) {
+  const params = await searchParams;
+  return (
+    <AuthShell
+      eyebrow="Create your workspace"
+      title="Start with the right side of the table"
+      description="Choose the workspace that matches your role. You can add the details that matter after your email is confirmed."
+      footer={
+        <>
+          Already have an account? <AuthLink href="/login">Sign in</AuthLink>
+        </>
+      }
+    >
+      {params?.error && (
+        <p
+          role="alert"
+          className="mb-5 rounded-md border border-danger/20 bg-danger-soft p-3 text-sm text-danger"
+        >
+          {params.error}
+        </p>
+      )}
+      <form action={signUpFormAction} className="space-y-5">
+        <fieldset>
+          <legend className="text-sm font-medium">I am joining as</legend>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <label className="cursor-pointer rounded-md border border-violet bg-violet-soft p-4 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet">
+              <input
+                type="radio"
+                name="accountType"
+                value="brand"
+                defaultChecked
+                className="sr-only"
+              />
+              <span className="font-medium">Brand or agency</span>
+              <span className="mt-1 block text-xs text-muted">Build and manage campaigns</span>
+            </label>
+            <label className="cursor-pointer rounded-md border p-4 text-sm hover:bg-canvas has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet">
+              <input type="radio" name="accountType" value="creator" className="sr-only" />
+              <span className="font-medium">Creator</span>
+              <span className="mt-1 block text-xs text-muted">Find partnerships that fit</span>
+            </label>
+          </div>
+        </fieldset>
+        <label className="block text-sm font-medium">
+          Work email
+          <Input
+            className="mt-2"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            required
+          />
+        </label>
+        <label className="block text-sm font-medium">
+          Your name
+          <Input
+            className="mt-2"
+            name="displayName"
+            autoComplete="name"
+            placeholder="Alex Morgan"
+            required
+          />
+        </label>
+        <label className="block text-sm font-medium">
+          Password
+          <Input
+            className="mt-2"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="At least 8 characters"
+            minLength={8}
+            required
+          />
+        </label>
+        <AuthSubmit pendingLabel="Creating account…">Create account</AuthSubmit>
+        <p className="text-center text-xs leading-5 text-muted">
+          You’ll need to confirm your email before signing in.
+        </p>
+      </form>
+    </AuthShell>
+  );
+}

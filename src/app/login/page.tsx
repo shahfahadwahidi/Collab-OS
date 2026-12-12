@@ -1,4 +1,84 @@
-import Link from "next/link";
-import { DemoSubmit } from "@/components/demo-action";
-export default function LoginPage() { return <AuthPage title="Welcome back" subtitle="Sign in to your workspace."><label>Email address<input type="email" placeholder="you@company.com" className="mt-2 w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-violet" /></label><label className="mt-4 block">Password<input type="password" placeholder="••••••••" className="mt-2 w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-violet" /></label><DemoSubmit className="mt-6 w-full" successLabel="Demo sign-in complete">Sign in to demo</DemoSubmit><p className="mt-6 text-center text-sm text-muted">New to CollabOS? <Link href="/register" className="font-medium text-violet-deep">Create an account</Link></p></AuthPage>; }
-function AuthPage({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) { return <main className="grid min-h-screen bg-canvas lg:grid-cols-[.9fr_1.1fr]"><div className="hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-between"><Link href="/" className="font-semibold">CollabOS</Link><div><p className="max-w-md text-5xl font-semibold leading-[1.05] tracking-[-0.05em]">Good partnerships deserve good infrastructure.</p><p className="mt-6 max-w-sm leading-7 text-white/60">A calmer way to build, manage, and learn from creator collaborations.</p></div><p className="text-xs text-white/40">© 2026 CollabOS</p></div><div className="flex items-center justify-center p-6"><div className="w-full max-w-md"><Link href="/" className="font-semibold lg:hidden">CollabOS</Link><div className="mt-16 lg:mt-0"><h1 className="text-3xl font-semibold tracking-[-0.04em]">{title}</h1><p className="mt-2 text-muted">{subtitle}</p><div className="mt-8 rounded-2xl border bg-white p-6 shadow-panel">{children}</div></div></div></div></main>; }
+import { signInFormAction } from "@/app/auth/actions";
+import { AuthLink, AuthShell } from "@/components/auth-shell";
+import { AuthSubmit } from "@/components/auth-form";
+import { Input } from "@/components/ui/input";
+import type { ReactNode } from "react";
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ error?: string; registered?: string; reset?: string }>;
+}) {
+  const params = await searchParams;
+  return (
+    <AuthShell
+      eyebrow="Welcome back"
+      title="Sign in to your workspace"
+      description="Continue the work that matters, with every decision in its place."
+      footer={
+        <>
+          New to CollabOS? <AuthLink href="/register">Create an account</AuthLink>
+        </>
+      }
+    >
+      {params?.error && <Notice tone="error">{params.error}</Notice>}
+      {params?.registered === "1" && (
+        <Notice tone="success">
+          Account created. Check your email to confirm your address before signing in.
+        </Notice>
+      )}
+      {params?.reset === "sent" && (
+        <Notice tone="success">
+          If an account exists for that email, a recovery link has been sent.
+        </Notice>
+      )}
+      {params?.reset === "complete" && (
+        <Notice tone="success">Your password was updated. You can sign in now.</Notice>
+      )}
+      <form action={signInFormAction} className="space-y-5">
+        <label className="block text-sm font-medium">
+          Email address
+          <Input
+            className="mt-2"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            required
+          />
+        </label>
+        <label className="block text-sm font-medium">
+          Password
+          <Input
+            className="mt-2"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            placeholder="At least 8 characters"
+            minLength={8}
+            required
+          />
+        </label>
+        <div className="flex justify-end">
+          <AuthLink href="/forgot-password">Forgot password?</AuthLink>
+        </div>
+        <AuthSubmit pendingLabel="Signing in…">Sign in</AuthSubmit>
+      </form>
+    </AuthShell>
+  );
+}
+
+function Notice({ children, tone }: { children: ReactNode; tone: "error" | "success" }) {
+  return (
+    <p
+      role={tone === "error" ? "alert" : "status"}
+      className={
+        tone === "error"
+          ? "mb-5 rounded-md border border-danger/20 bg-danger-soft p-3 text-sm text-danger"
+          : "mb-5 rounded-md border border-success/20 bg-success-soft p-3 text-sm text-success"
+      }
+    >
+      {children}
+    </p>
+  );
+}

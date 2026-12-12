@@ -9,9 +9,9 @@ Required values:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` only for audited server/background work, if later required
-- `GEMINI_API_KEY`
-- `GEMINI_MODEL`
-- `GEMINI_TIMEOUT_MS`
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+- `OPENAI_TIMEOUT_MS`
 
 ## Supabase production setup
 

@@ -1,6 +1,75 @@
 import Link from "next/link";
-import { ArrowRight, Check, Compass, Handshake, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import {
+  PublicFooter,
+  PublicNav,
+  PublicShell,
+  SectionHeading,
+  workflowItems,
+} from "@/components/public-site";
 
-const steps = [[Compass, "Find the right fit", "Search creators by audience, craft, location, and the brief behind the brief."], [Handshake, "Shape the partnership", "Keep invitations, offers, counter-offers, and decisions in one shared thread."], [Check, "Ship work that lands", "Track deliverables, feedback, and approvals without losing the human context."], [Sparkles, "Learn and repeat", "See which partnerships create momentum, then build the next one with more confidence."]];
-export default function HowItWorksPage() { return <PublicPage><div className="max-w-3xl"><p className="text-sm font-medium text-violet-deep">How it works</p><h1 className="mt-4 text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">Less chasing. More making.</h1><p className="mt-6 max-w-xl text-lg leading-8 text-muted">CollabOS makes the operational side of creator partnerships feel as thoughtful as the creative side.</p></div><div className="mt-16 grid gap-4 md:grid-cols-2">{steps.map(([Icon, title, body], index) => <div key={title as string} className="rounded-2xl border bg-white p-7"><div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-2xl bg-violet-soft text-violet-deep"><Icon className="size-5" /></span><span className="text-sm text-muted">0{index + 1}</span></div><h2 className="mt-12 text-xl font-semibold">{title as string}</h2><p className="mt-3 leading-7 text-muted">{body as string}</p></div>)}</div></PublicPage>; }
-function PublicPage({ children }: { children: React.ReactNode }) { return <main className="min-h-screen bg-canvas"><nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10"><Link href="/" className="font-semibold tracking-tight">CollabOS</Link><Link href="/login" className="text-sm font-medium text-muted hover:text-ink">Sign in</Link></nav><section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">{children}</section></main>; }
+export default function HowItWorksPage() {
+  return (
+    <PublicShell>
+      <PublicNav />
+      <section className="mx-auto max-w-7xl px-6 pb-20 pt-16 lg:px-10 lg:pt-24">
+        <SectionHeading
+          eyebrow="How it works"
+          title="The operational side of a partnership, made legible."
+          description="CollabOS keeps the brief, people, terms, files, and decisions connected from the first search to the final review."
+        />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border bg-line md:grid-cols-2 lg:grid-cols-4">
+          {workflowItems.map(({ icon: Icon, title, body }, index) => (
+            <article key={title} className="bg-white p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <Icon aria-hidden="true" className="size-5 text-violet-deep" />
+                <span className="text-xs text-muted">0{index + 1}</span>
+              </div>
+              <h2 className="mt-14 text-lg font-semibold tracking-[-0.02em]">{title}</h2>
+              <p className="mt-3 text-sm leading-6 text-muted">{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="border-y bg-white">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:px-10">
+          <SectionHeading
+            eyebrow="A shared rhythm"
+            title="Everyone knows what happened, what is next, and who owns it."
+          />
+          <div className="space-y-5 text-sm leading-7 text-muted">
+            <p>
+              Brands can shape a clear brief, review creator context, and keep approvals moving
+              without rebuilding the same spreadsheet for every campaign.
+            </p>
+            <p>
+              Creators can present their work, respond to invitations, negotiate terms, and submit
+              deliverables without losing the creative context.
+            </p>
+            <p>
+              Both sides get an auditable collaboration record instead of a scattered trail of
+              messages and files.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 rounded-xl bg-ink p-8 text-white sm:p-12 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="text-sm font-medium text-violet-300">Ready when you are</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">
+              Start with one partnership and make the process repeatable.
+            </h2>
+          </div>
+          <Link
+            href="/register"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-violet-soft"
+          >
+            Create an account <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      </section>
+      <PublicFooter />
+    </PublicShell>
+  );
+}

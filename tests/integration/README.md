@@ -1,9 +1,41 @@
-# Integration test matrix
+# Integration test suite
 
-The following tests require a disposable Supabase project and two accounts: one brand and one creator. They must run only with test credentials and a non-production database.
+`collabos.integration.test.ts` is an executable Vitest suite backed by Supabase. It requires a disposable/non-production project and pre-onboarded brand and creator accounts. It cleans up only campaigns created with its unique run identifier and restores the creator profile fields it changes.
 
-- RLS: brand A cannot read or mutate brand B campaigns; creator A cannot mutate creator B records.
-- Collaboration: offer → counteroffer → accepted offer → two-sided agreement acceptance → deliverable revision → approval.
-- Storage: portfolio and deliverable buckets reject unauthorised paths, unsupported MIME types, and oversized files.
-- AI: missing key, timeout, 429, invalid JSON, and schema mismatch return typed failures without publishing or modifying records.
-- Administration: non-admin sessions cannot call moderation, suspension, verification, or audit-log operations.
+Configure the test shell with:
+
+```bash
+export COLLABOS_TEST_SUPABASE_URL=https://your-disposable-project.supabase.co
+export COLLABOS_TEST_SUPABASE_PUBLISHABLE_KEY=your-test-publishable-key
+export COLLABOS_TEST_BRAND_EMAIL=brand-test@example.com
+export COLLABOS_TEST_BRAND_PASSWORD='test-password'
+export COLLABOS_TEST_CREATOR_EMAIL=creator-test@example.com
+export COLLABOS_TEST_CREATOR_PASSWORD='test-password'
+```
+
+Optional registration coverage requires a test-only service-role key for cleanup:
+
+```bash
+export COLLABOS_TEST_SERVICE_ROLE_KEY=your-test-service-role-key
+export COLLABOS_TEST_REGISTRATION_EMAIL=registration-test@example.com
+export COLLABOS_TEST_REGISTRATION_PASSWORD='test-password'
+```
+
+Run it with:
+
+```bash
+npm run test:integration
+```
+
+Without these variables, Vitest marks the suite skipped and the command must be reported as BLOCKED, not as a passing backend integration run.
+
+Coverage includes:
+
+- Registration and authentication sessions.
+- Profile retrieval, update, and restoration.
+- Campaign creation, publishing, retrieval, and cleanup.
+- Applications and duplicate prevention.
+- Invitations and role visibility.
+- Offers and creator response.
+- Creator-to-brand campaign mutation denial.
+- Server-side invalid input validation.

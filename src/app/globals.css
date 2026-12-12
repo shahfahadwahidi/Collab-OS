@@ -3,22 +3,135 @@
 @tailwind utilities;
 
 :root {
-  --canvas: 228 33% 97%;
-  --surface: 0 0% 100%;
-  --ink: 228 35% 14%;
-  --muted: 226 14% 47%;
-  --line: 226 22% 90%;
-  --violet: 257 78% 61%;
-  --violet-soft: 255 100% 97%;
-  --violet-deep: 258 62% 43%;
+  /* Primitive tokens: calm neutrals with one decisive violet signal. */
+  --color-ink-950: 228 35% 14%;
+  --color-ink-900: 228 31% 19%;
+  --color-slate-700: 226 17% 32%;
+  --color-slate-500: 226 14% 47%;
+  --color-slate-300: 226 18% 76%;
+  --color-slate-200: 226 22% 90%;
+  --color-slate-100: 228 33% 97%;
+  --color-white: 0 0% 100%;
+  --color-violet-600: 257 78% 61%;
+  --color-violet-700: 258 62% 43%;
+  --color-violet-100: 255 100% 97%;
+  --color-green-700: 145 43% 35%;
+  --color-green-100: 140 55% 95%;
+  --color-amber-700: 40 67% 36%;
+  --color-amber-100: 42 100% 94%;
+  --color-red-700: 0 58% 43%;
+  --color-red-100: 0 70% 96%;
+
+  /* Semantic tokens. Existing aliases remain for incremental migration. */
+  --color-background: var(--color-slate-100);
+  --color-surface: var(--color-white);
+  --color-foreground: var(--color-ink-950);
+  --color-muted-foreground: var(--color-slate-500);
+  --color-border: var(--color-slate-200);
+  --color-primary: var(--color-violet-600);
+  --color-primary-hover: var(--color-violet-700);
+  --color-primary-soft: var(--color-violet-100);
+  --color-success: var(--color-green-700);
+  --color-success-soft: var(--color-green-100);
+  --color-warning: var(--color-amber-700);
+  --color-warning-soft: var(--color-amber-100);
+  --color-danger: var(--color-red-700);
+  --color-danger-soft: var(--color-red-100);
+
+  /* Compatibility aliases used by existing feature pages. */
+  --canvas: var(--color-background);
+  --surface: var(--color-surface);
+  --ink: var(--color-foreground);
+  --muted: var(--color-muted-foreground);
+  --line: var(--color-border);
+  --violet: var(--color-primary);
+  --violet-soft: var(--color-primary-soft);
+  --violet-deep: var(--color-primary-hover);
+
+  /* Primitive spacing, type, radius, shadow, and motion scales. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px hsl(var(--color-ink-950) / 0.04);
+  --shadow-sm: 0 8px 24px -20px hsl(var(--color-ink-950) / 0.28);
+  --shadow-md: 0 18px 50px -28px hsl(var(--color-ink-950) / 0.3);
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Component tokens. */
+  --button-radius: var(--radius-md);
+  --button-height-sm: 2.25rem;
+  --button-height-md: 2.5rem;
+  --button-height-lg: 2.75rem;
+  --input-radius: var(--radius-md);
+  --input-height: 2.75rem;
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-6);
+  --card-shadow: var(--shadow-sm);
 }
 
-* { @apply border-line; }
-html { @apply bg-canvas; }
-body { @apply bg-canvas text-ink antialiased; }
+* {
+  @apply border-line;
+}
+html {
+  @apply bg-canvas;
+  scrollbar-gutter: stable;
+}
+body {
+  @apply bg-canvas text-ink antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-wrap: anywhere;
+}
 
-::selection { background: hsl(var(--violet) / 0.16); }
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--color-primary));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+::selection {
+  background: hsl(var(--violet) / 0.16);
+}
 
 @layer utilities {
-  .text-balance { text-wrap: balance; }
+  .text-balance {
+    text-wrap: balance;
+  }
 }

@@ -1,0 +1,5 @@
+create policy "admins resolve disputes" on public.disputes
+  for update to authenticated using (private.is_admin()) with check (private.is_admin());
+
+create or replace function public.admin_resolve_dispute(target_dispute_id uuid, next_status public.dispute_status, resolution_text text) returns public.disputes language plpgsql security invoker set search_path = public, pg_catalog as $$ declare result public.disputes; begin if not private.is_admin() then raise exception 'Admin access required'; end if; update public.disputes set status = next_status, resolution = resolution_text, resolved_by = (select auth.uid()), resolved_at = timezone('utc', now()) where id = target_dispute_id returning * into result; if result.id is null then raise exception 'Dispute not found'; end if; insert into public.admin_audit_logs(actor_id, action, target_type, target_id, after_state, reason) values ((select auth.uid()), 'resolve_dispute', 'dispute', target_dispute_id, to_jsonb(result), resolution_text); return result; end $$;
+grant execute on function public.admin_resolve_dispute(uuid, public.dispute_status, text) to authenticated;
